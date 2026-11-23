@@ -4,3 +4,5 @@
 /fpga/ienta_capture/work_pnr/
 
 /fpga/ienta_capture/outflow/
+
+/fpga/ienta_capture/.lock
