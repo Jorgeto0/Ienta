@@ -11,7 +11,9 @@ module ienta_capture (
     output wire [15:0] ring_read_word,
     input  wire        trigger_in,
     output wire        clip_ready,
-    output wire [13:0] clip_start_addr
+    output wire [13:0] clip_start_addr,
+    input  wire        ring_read_bank,
+    output wire        clip_ready_b
 );
     wire [11:0] sample;
     wire        sample_ovr;
@@ -52,42 +54,52 @@ module ienta_capture (
             trigger_for_sample <= trigger_in;
     end
 
-    wire        ring_write_enable;
-    wire        ring_full;
-    wire [13:0] next_write_addr;
+    wire write_a, write_b;
+    wire full_a, full_b;
+    wire [13:0] next_a, next_b;
+    wire [15:0] word_a, word_b;
 
-    // Once clip_ready is high, this pointer identifies clip word zero.
-    assign clip_start_addr = next_write_addr;
+    // clip_start_addr retains its original meaning for bank A.
+    assign clip_start_addr = next_a;
 
-    // Live reads use physical addresses. Frozen reads use chronological indices.
-    // The 14-bit sum wraps at the ring depth of 16384 words.
-    wire [13:0] ram_read_addr;
-    assign ram_read_addr = clip_ready ? clip_start_addr + ring_read_addr
-                                      : ring_read_addr;
+    // Live reads use physical addresses. Frozen reads use clip indices.
+    wire [13:0] address_a = clip_ready   ? next_a + ring_read_addr : ring_read_addr;
+    wire [13:0] address_b = clip_ready_b ? next_b + ring_read_addr : ring_read_addr;
 
-    clip_trigger_control u_trigger (
-        .clk             (clk),
-        .reset           (reset),
-        .sample_valid    (sample_valid),
-        .trigger_pulse   (trigger_for_sample),
-        .next_write_addr (next_write_addr),
-        .ring_full       (ring_full),
-        .write_enable    (ring_write_enable),
-        .clip_ready      (clip_ready)
+    dual_clip_control u_trigger (
+        .clk(clk), .reset(reset),
+        .sample_valid(sample_valid), .trigger_pulse(trigger_for_sample),
+        .next_addr_a(next_a), .full_a(full_a),
+        .write_a(write_a), .ready_a(clip_ready),
+        .next_addr_b(next_b), .full_b(full_b),
+        .write_b(write_b), .ready_b(clip_ready_b)
     );
 
-    adc_ring_buffer u_ring (
-        .clk             (clk),
-        .reset           (reset),
-        .write_enable    (ring_write_enable),
-        .sample          (sample),
-        .sample_ovr      (sample_ovr),
-        .read_enable     (ring_read_enable),
-        .read_addr       (ram_read_addr),
-        .read_word       (ring_read_word),
-        .next_write_addr (next_write_addr),
-        .full            (ring_full)
+    adc_ring_buffer u_ring_a (
+        .clk(clk), .reset(reset), .write_enable(write_a),
+        .sample(sample), .sample_ovr(sample_ovr),
+        .read_enable(ring_read_enable && !ring_read_bank),
+        .read_addr(address_a), .read_word(word_a),
+        .next_write_addr(next_a), .full(full_a)
     );
+
+    adc_ring_buffer u_ring_b (
+        .clk(clk), .reset(reset), .write_enable(write_b),
+        .sample(sample), .sample_ovr(sample_ovr),
+        .read_enable(ring_read_enable && ring_read_bank),
+        .read_addr(address_b), .read_word(word_b),
+        .next_write_addr(next_b), .full(full_b)
+    );
+
+    reg read_bank_q;
+    always @(posedge clk) begin
+        if (reset)
+            read_bank_q <= 1'b0;
+        else if (ring_read_enable)
+            read_bank_q <= ring_read_bank;
+    end
+
+    assign ring_read_word = read_bank_q ? word_b : word_a;
 
     always @(posedge clk) begin
         if (reset)

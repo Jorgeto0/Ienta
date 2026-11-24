@@ -33,6 +33,7 @@ module tb_top_clip_trigger;
         .trigger_in(trigger_in),
         .clip_ready(clip_ready),
         .clip_start_addr(clip_start_addr),
+        .ring_read_bank(1'b0),
         .ring_read_enable(read_enable),
         .ring_read_addr(read_addr),
         .ring_read_word(read_word)

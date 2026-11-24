@@ -21,6 +21,7 @@ module tb_adc_to_ring;
         .adc_d10(data[10]), .adc_d11(data[11]),
         .adc_ovr(ovr),
         .trigger_in(1'b0),
+        .ring_read_bank(1'b0),
         .ring_read_enable(read_enable),
         .ring_read_addr(read_addr),
         .ring_read_word(read_word)
