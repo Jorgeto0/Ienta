@@ -8,7 +8,10 @@ module ienta_capture (
     input  wire       adc_ovr,
     input  wire       ring_read_enable,
     input  wire [13:0] ring_read_addr,
-    output wire [15:0] ring_read_word
+    output wire [15:0] ring_read_word,
+    input  wire        trigger_in,
+    output wire        clip_ready,
+    output wire [13:0] clip_start_addr
 );
     wire [11:0] sample;
     wire        sample_ovr;
@@ -41,17 +44,43 @@ module ienta_capture (
             sample_valid <= 1'b1;
     end
 
+    reg trigger_for_sample;
+    always @(posedge clk) begin
+        if (reset)
+            trigger_for_sample <= 1'b0;
+        else
+            trigger_for_sample <= trigger_in;
+    end
+
+    wire        ring_write_enable;
+    wire        ring_full;
+    wire [13:0] next_write_addr;
+
+    // Once clip_ready is high, this pointer identifies clip word zero.
+    assign clip_start_addr = next_write_addr;
+
+    clip_trigger_control u_trigger (
+        .clk             (clk),
+        .reset           (reset),
+        .sample_valid    (sample_valid),
+        .trigger_pulse   (trigger_for_sample),
+        .next_write_addr (next_write_addr),
+        .ring_full       (ring_full),
+        .write_enable    (ring_write_enable),
+        .clip_ready      (clip_ready)
+    );
+
     adc_ring_buffer u_ring (
         .clk             (clk),
         .reset           (reset),
-        .write_enable    (sample_valid),
+        .write_enable    (ring_write_enable),
         .sample          (sample),
         .sample_ovr      (sample_ovr),
         .read_enable     (ring_read_enable),
         .read_addr       (ring_read_addr),
         .read_word       (ring_read_word),
-        .next_write_addr (),
-        .full            ()
+        .next_write_addr (next_write_addr),
+        .full            (ring_full)
     );
 
     always @(posedge clk) begin

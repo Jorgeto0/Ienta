@@ -20,6 +20,7 @@ module tb_adc_to_ring;
         .adc_d8(data[8]),   .adc_d9(data[9]),
         .adc_d10(data[10]), .adc_d11(data[11]),
         .adc_ovr(ovr),
+        .trigger_in(1'b0),
         .ring_read_enable(read_enable),
         .ring_read_addr(read_addr),
         .ring_read_word(read_word)
