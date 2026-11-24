@@ -69,12 +69,12 @@ module tb_top_clip_trigger;
         for (i = 0; i < DEPTH; i = i + 1) begin
             @(negedge clk);
             read_enable = 1;
-            read_addr = (clip_start_addr + i) % DEPTH;
+            read_addr = i[13:0];
             @(posedge clk);
             #1;
             if (read_word !== expected[i])
-                $fatal(1, "Clip index %0d, RAM address %0d: expected %04h, got %04h",
-                       i, read_addr, expected[i], read_word);
+                $fatal(1, "Clip index %0d: expected %04h, got %04h",
+                       i, expected[i], read_word);
         end
 
         $display("PASS: top-level trigger aligned; word 1A53 at clip index 8192; all 16384 words verified");

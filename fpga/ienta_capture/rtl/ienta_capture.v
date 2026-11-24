@@ -59,6 +59,12 @@ module ienta_capture (
     // Once clip_ready is high, this pointer identifies clip word zero.
     assign clip_start_addr = next_write_addr;
 
+    // Live reads use physical addresses. Frozen reads use chronological indices.
+    // The 14-bit sum wraps at the ring depth of 16384 words.
+    wire [13:0] ram_read_addr;
+    assign ram_read_addr = clip_ready ? clip_start_addr + ring_read_addr
+                                      : ring_read_addr;
+
     clip_trigger_control u_trigger (
         .clk             (clk),
         .reset           (reset),
@@ -77,7 +83,7 @@ module ienta_capture (
         .sample          (sample),
         .sample_ovr      (sample_ovr),
         .read_enable     (ring_read_enable),
-        .read_addr       (ring_read_addr),
+        .read_addr       (ram_read_addr),
         .read_word       (ring_read_word),
         .next_write_addr (next_write_addr),
         .full            (ring_full)
