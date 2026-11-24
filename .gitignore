@@ -6,3 +6,7 @@
 /fpga/ienta_capture/outflow/
 
 /fpga/ienta_capture/.lock
+
+# Efinity Package Planner preferences and working files
+/fpga/ienta_capture/package_settings.xml
+/fpga/ienta_capture/work_pt/
