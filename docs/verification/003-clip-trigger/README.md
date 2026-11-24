@@ -38,3 +38,14 @@ reported +5.084 ns setup slack and +0.119 ns hold slack.
 These figures cover the constrained paths in this build. External timing for
 `adc_ovr` remains open, several diagnostic ports have no assigned placement,
 and physical board operation remains unverified.
+
+## Chronological readout
+
+At revision `275cf87`, a reader can request frozen clip indices 0 through
+16383 directly. The FPGA translates each index to its physical ring address.
+The top-level simulation checked all 16384 words after wraparound and found
+the marked trigger word `0x1A53` at index 8192. The live readback and reset
+regression also passed.
+
+At 64 MHz, the post-route clock summary reported +5.559 ns setup slack and
++0.119 ns hold slack. The design used 64 EFX_RAM_5K blocks.
