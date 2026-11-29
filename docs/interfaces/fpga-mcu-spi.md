@@ -137,3 +137,19 @@ MISO output driver while chip select is asserted and the clock is stopped.
 The routed board wrapper used 128 of 142 RAM blocks. At 64 MHz the internal
 clock summary reported +5.525 ns setup slack and +0.119 ns hold slack.
 Power-up behavior and SPI timing on physical hardware remain to be verified.
+
+## Board-level RTL integration test
+
+The test drives only ports of `ienta_board`. After startup reset, it sends
+a diagnostic trigger while the ADC inputs carry a changing sequence. It
+checks bank A's ready status, reads all 16,384 words over 4 MHz simulated
+SPI, verifies sample progression and overrange, releases A, and confirms
+that status returns to zero.
+
+Run from the repository root:
+
+```bash
+cd fpga/ienta_capture
+iverilog -g2012 -s tb_ienta_board_clip -o /tmp/ienta_board_clip.vvp \
+  rtl/*.v sim/tb_ienta_board_clip.sv && vvp /tmp/ienta_board_clip.vvp
+```
