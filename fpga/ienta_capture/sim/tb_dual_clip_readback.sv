@@ -10,6 +10,9 @@ module tb_dual_clip_readback;
     reg [11:0] adc = 0;
     reg ovr = 0;
     reg read_enable = 0, bank = 0;
+    reg release_a = 0, release_b = 0;
+    integer first_a = TRIGGER_A - HALF;
+    integer first_b = TRIGGER_B - HALF;
     reg [13:0] index = 0;
     wire ready_a, ready_b;
     wire [15:0] word_out;
@@ -17,6 +20,7 @@ module tb_dual_clip_readback;
     always #7.8125 clk = ~clk;
 
     ienta_capture dut (
+        .release_a(release_a), .release_b(release_b),
         .clk(clk), .reset(reset), .count(),
         .adc_d0(adc[0]), .adc_d1(adc[1]), .adc_d2(adc[2]), .adc_d3(adc[3]),
         .adc_d4(adc[4]), .adc_d5(adc[5]), .adc_d6(adc[6]), .adc_d7(adc[7]),
@@ -38,7 +42,7 @@ module tb_dual_clip_readback;
     task automatic check_read(input bit selected_bank, input integer clip_index);
         integer first_sample;
         reg [15:0] expected;
-        first_sample = (selected_bank ? TRIGGER_B : TRIGGER_A) - HALF;
+        first_sample = selected_bank ? first_b : first_a;
         expected = input_word(first_sample + clip_index);
         @(negedge clk);
         read_enable = 1;
@@ -49,6 +53,42 @@ module tb_dual_clip_readback;
         if (word_out !== expected)
             $fatal(1, "Bank %0d index %0d: expected %04h, got %04h",
                    selected_bank, clip_index, expected, word_out);
+    endtask
+
+    // Both banks enter frozen. Release one, then verify both complete clips.
+    task automatic recapture(input bit selected_bank, input integer base);
+        integer n;
+        integer trigger_at;
+        reg [15:0] incoming;
+        trigger_at = HALF + 7;
+
+        for (n = 0; n <= trigger_at + HALF + 2; n = n + 1) begin
+            @(negedge clk);
+            read_enable = 0;
+            release_a = !selected_bank && (n == 0 || n == 5);
+            release_b =  selected_bank && (n == 0 || n == 5);
+            incoming = input_word(base + n);
+            adc = incoming[11:0];
+            ovr = incoming[12];
+            // The early trigger arrives before fresh pre-trigger history is full.
+            trigger_in = (n == 3 || n == trigger_at);
+            @(posedge clk);
+            #1;
+            if ((selected_bank ? ready_a : ready_b) !== 1'b1)
+                $fatal(1, "Releasing bank %0d disturbed the other ready flag", selected_bank);
+            if ((selected_bank ? ready_b : ready_a) !== (n >= trigger_at + HALF))
+                $fatal(1, "Bank %0d froze on the wrong sample %0d", selected_bank, n);
+        end
+
+        if (selected_bank)
+            first_b = base + trigger_at - HALF;
+        else
+            first_a = base + trigger_at - HALF;
+
+        for (n = 0; n < DEPTH; n = n + 1) begin
+            check_read(0, n);
+            check_read(1, n);
+        end
     endtask
 
     integer i;
@@ -90,6 +130,9 @@ module tb_dual_clip_readback;
 
         check_read(0, 0);
         $display("PASS: both freeze edges, 32768 alternating bank reads, disabled-read hold, and read restart");
+        recapture(0, 50003);
+        recapture(1, 90007);
+        $display("PASS: independent release and recapture in both directions; every retained word verified");
         $finish;
     end
 endmodule

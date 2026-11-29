@@ -12,6 +12,7 @@ module tb_adc_to_ring;
     always #7.8125 clk = ~clk;
 
     ienta_capture dut (
+        .release_a(1'b0), .release_b(1'b0),
         .clk(clk), .reset(reset), .count(),
         .adc_d0(data[0]),   .adc_d1(data[1]),
         .adc_d2(data[2]),   .adc_d3(data[3]),

@@ -8,6 +8,7 @@ module tb_ienta_adc_wiring;
     always #7.8125 clk = ~clk;
 
     ienta_capture dut (
+        .release_a(1'b0), .release_b(1'b0),
         .clk     (clk),
         .reset   (1'b0),
         .count   (),

@@ -13,7 +13,9 @@ module ienta_capture (
     output wire        clip_ready,
     output wire [13:0] clip_start_addr,
     input  wire        ring_read_bank,
-    output wire        clip_ready_b
+    output wire        clip_ready_b,
+    input  wire        release_a,
+    input  wire        release_b
 );
     wire [11:0] sample;
     wire        sample_ovr;
@@ -54,6 +56,9 @@ module ienta_capture (
             trigger_for_sample <= trigger_in;
     end
 
+    // Release is synchronous and valid only for a frozen bank.
+    wire reset_a = reset || (release_a && clip_ready);
+    wire reset_b = reset || (release_b && clip_ready_b);
     wire write_a, write_b;
     wire full_a, full_b;
     wire [13:0] next_a, next_b;
@@ -67,7 +72,7 @@ module ienta_capture (
     wire [13:0] address_b = clip_ready_b ? next_b + ring_read_addr : ring_read_addr;
 
     dual_clip_control u_trigger (
-        .clk(clk), .reset(reset),
+        .clk(clk), .reset_a(reset_a), .reset_b(reset_b),
         .sample_valid(sample_valid), .trigger_pulse(trigger_for_sample),
         .next_addr_a(next_a), .full_a(full_a),
         .write_a(write_a), .ready_a(clip_ready),
@@ -76,7 +81,7 @@ module ienta_capture (
     );
 
     adc_ring_buffer u_ring_a (
-        .clk(clk), .reset(reset), .write_enable(write_a),
+        .clk(clk), .reset(reset_a), .write_enable(write_a),
         .sample(sample), .sample_ovr(sample_ovr),
         .read_enable(ring_read_enable && !ring_read_bank),
         .read_addr(address_a), .read_word(word_a),
@@ -84,7 +89,7 @@ module ienta_capture (
     );
 
     adc_ring_buffer u_ring_b (
-        .clk(clk), .reset(reset), .write_enable(write_b),
+        .clk(clk), .reset(reset_b), .write_enable(write_b),
         .sample(sample), .sample_ovr(sample_ovr),
         .read_enable(ring_read_enable && ring_read_bank),
         .read_addr(address_b), .read_word(word_b),

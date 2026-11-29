@@ -24,7 +24,7 @@ module tb_dual_clip_control #(parameter AW = 4);
     wire [AW-1:0] read_addr_b = next_b + index;
 
     dual_clip_control #(.ADDR_WIDTH(AW)) dut (
-        .clk(clk), .reset(reset), .sample_valid(valid), .trigger_pulse(trigger),
+        .clk(clk), .reset_a(reset), .reset_b(reset), .sample_valid(valid), .trigger_pulse(trigger),
         .next_addr_a(next_a), .full_a(full_a), .write_a(write_a), .ready_a(ready_a),
         .next_addr_b(next_b), .full_b(full_b), .write_b(write_b), .ready_b(ready_b)
     );

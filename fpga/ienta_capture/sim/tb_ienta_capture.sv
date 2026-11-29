@@ -6,7 +6,8 @@ module tb_ienta_capture;
     wire [7:0] count;
     integer step;
 
-    ienta_capture dut (.clk(clk), .reset(reset), .count(count));
+    ienta_capture dut (
+        .release_a(1'b0), .release_b(1'b0),.clk(clk), .reset(reset), .count(count));
 
     // Two half-periods make one 15.625 ns clock cycle (64 MHz).
     always #7.8125 clk = ~clk;

@@ -32,3 +32,14 @@ stable during a disabled read and that readback resumed correctly.
 
 Timing covers the analyzed paths. External overrange timing, final board
 pin assignments, and physical operation remain open.
+
+## Independent bank release
+
+A synchronous release pulse rearms the selected frozen bank. After both banks
+froze, the top-level test released A and captured a third event while B retained
+its second clip. It then released B and captured a fourth event while A retained
+its third clip. After each recapture, the test checked all 16,384 words in each
+bank through the shared read port. The simulation command above runs this test.
+
+The routed 64 MHz build used 128 of 142 RAM blocks. The clock summary reported
++5.445 ns setup slack and +0.119 ns hold slack on the analyzed paths.
