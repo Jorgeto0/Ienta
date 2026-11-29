@@ -8,7 +8,9 @@ module clip_trigger_control #(
     input  wire [ADDR_WIDTH-1:0] next_write_addr,
     input  wire                  ring_full,
     output wire                  write_enable,
-    output reg                   clip_ready
+    output reg                   clip_ready,
+    output wire                  trigger_eligible,
+    output wire                  post_active
 );
     localparam PRE_SAMPLES = 1 << (ADDR_WIDTH - 1);
     reg [ADDR_WIDTH-1:0] post_remaining;
@@ -17,6 +19,9 @@ module clip_trigger_control #(
     wire history_ready = ring_full || next_write_addr[ADDR_WIDTH-1];
 
     assign write_enable = sample_valid && !reset && !clip_ready;
+
+    assign post_active = (post_remaining != 0);
+    assign trigger_eligible = write_enable && history_ready && !post_active;
 
     always @(posedge clk) begin
         if (reset) begin

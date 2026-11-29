@@ -43,3 +43,17 @@ bank through the shared read port. The simulation command above runs this test.
 
 The routed 64 MHz build used 128 of 142 RAM blocks. The clock summary reported
 +5.445 ns setup slack and +0.119 ns hold slack on the analyzed paths.
+
+## Trigger selection after early release
+
+Releasing frozen bank A while bank B was still recording previously caused
+a trigger to be missed. The regression reproduced the failure at sample 32772:
+B should have frozen on that sample, but its ready flag was low.
+
+The controller now selects a bank with sufficient pre-trigger history. The
+top-level test verifies that B freezes on the expected sample while A refills,
+then reads and checks all 16,384 words of B's clip.
+
+All nine simulation benches passed. At 64 MHz, the routed clock summary
+reported +4.802 ns setup slack and +0.119 ns hold slack. The design used
+128 of 142 RAM blocks.

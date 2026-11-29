@@ -93,6 +93,43 @@ module tb_dual_clip_readback;
 
     integer i;
     reg [15:0] stimulus, held_word;
+    task automatic check_release_while_other_bank_is_armed;
+        integer n;
+        integer second_trigger;
+        reg [15:0] incoming;
+        begin
+            second_trigger = TRIGGER_B + 5;
+            @(negedge clk);
+            reset = 1;
+            release_a = 0;
+            release_b = 0;
+            trigger_in = 0;
+            read_enable = 0;
+            repeat (2) @(posedge clk);
+
+            for (n = 0; n <= second_trigger + HALF; n = n + 1) begin
+                @(negedge clk);
+                reset = 0;
+                incoming = input_word(n);
+                adc = incoming[11:0];
+                ovr = incoming[12];
+                release_a = (n == TRIGGER_B + 2);
+                trigger_in = (n == TRIGGER_A || n == second_trigger);
+                @(posedge clk);
+                #1;
+                if (ready_a !== (n >= TRIGGER_B && n < TRIGGER_B + 2))
+                    $fatal(1, "Unexpected A ready flag at sample %0d", n);
+                if (ready_b !== (n == second_trigger + HALF))
+                    $fatal(1, "Unexpected B ready flag at sample %0d", n);
+            end
+
+            first_b = second_trigger - HALF;
+            for (n = 0; n < DEPTH; n = n + 1)
+                check_read(1, n);
+            $display("PASS: early release of A preserved B trigger and all 16384 B words");
+        end
+    endtask
+
     initial begin
         repeat (2) @(posedge clk);
         for (i = 0; i <= TRIGGER_B + HALF + 4; i = i + 1) begin
@@ -133,6 +170,7 @@ module tb_dual_clip_readback;
         recapture(0, 50003);
         recapture(1, 90007);
         $display("PASS: independent release and recapture in both directions; every retained word verified");
+        check_release_while_other_bank_is_armed();
         $finish;
     end
 endmodule
