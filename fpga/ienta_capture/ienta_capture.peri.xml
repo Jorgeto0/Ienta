@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<efxpt:design_db name="ienta_capture" device_def="T13Q100F3" version="2026.1.132" db_version="20261009" last_change_date="Sun Nov 29 03:59:40 2026" xmlns:efxpt="http://www.efinixinc.com/peri_design_db" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.efinixinc.com/peri_design_db peri_design_db.xsd ">
+<efxpt:design_db name="ienta_capture" device_def="T13Q100F3" version="2026.1.132" db_version="20261009" last_change_date="Sun Nov 29 04:14:35 2026" xmlns:efxpt="http://www.efinixinc.com/peri_design_db" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.efinixinc.com/peri_design_db peri_design_db.xsd ">
     <efxpt:device_info>
         <efxpt:iobank_info>
             <efxpt:iobank name="1A_1B_1C" iostd="3.3 V LVTTL / LVCMOS"/>
@@ -56,6 +56,9 @@
         </efxpt:gpio>
         <efxpt:gpio name="adc_ovr" gpio_def="GPIOR_155" mode="input" bus_name="" is_lvds_gpio="false" io_standard="1.8 V LVCMOS">
             <efxpt:input_config name="adc_ovr" name_ddio_lo="" conn_type="normal" is_register="false" clock_name="" is_clock_inverted="false" pull_option="none" is_schmitt_trigger="false" ddio_type="none"/>
+        </efxpt:gpio>
+        <efxpt:gpio name="capture_reset_n" gpio_def="GPIOB_RXN09" mode="input" bus_name="" is_lvds_gpio="true" io_standard="3.3 V LVTTL / LVCMOS">
+            <efxpt:input_config name="capture_reset_n" name_ddio_lo="" conn_type="normal" is_register="false" clock_name="" is_clock_inverted="false" pull_option="none" is_schmitt_trigger="false" ddio_type="none"/>
         </efxpt:gpio>
         <efxpt:gpio name="clk" gpio_def="GPIOR_123" mode="input" bus_name="" is_lvds_gpio="false" io_standard="1.8 V LVCMOS">
             <efxpt:input_config name="clk" name_ddio_lo="" conn_type="gclk" is_register="false" clock_name="" is_clock_inverted="false" pull_option="none" is_schmitt_trigger="false" ddio_type="none"/>

@@ -6,13 +6,15 @@
         <efx:timing_model name="I4"/>
     </efx:device_info>
     <efx:design_info def_veri_version="verilog_2k" def_vhdl_version="vhdl_2008" unified_flow="false" partition_interface_allowed_off_perimeter="true">
-        <efx:top_module name="ienta_capture"/>
+        <efx:top_module name="ienta_board"/>
         <efx:design_file name="rtl/ienta_capture.v" version="default" library="default"/>
         <efx:design_file name="rtl/adc_capture.v" version="default" library="default"/>
         <efx:design_file name="rtl/adc_ring_buffer.v" version="default" library="default"/>
         <efx:design_file name="rtl/clip_trigger_control.v" version="default" library="default"/>
         <efx:design_file name="rtl/dual_clip_control.v" version="default" library="default"/>
         <efx:design_file name="rtl/clip_spi.v" version="default" library="default"/>
+        <efx:design_file name="rtl/capture_reset_sync.v" version="default" library="default"/>
+        <efx:design_file name="rtl/ienta_board.v" version="default" library="default"/>
         <efx:top_vhdl_arch name=""/>
         <efx:msg_config name=""/>
         <efx:partition_definitions name=""/>

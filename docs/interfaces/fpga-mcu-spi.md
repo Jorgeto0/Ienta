@@ -120,3 +120,20 @@ decoded trigger pulse. The READ verification command above runs this test.
 All 12 RTL testbenches passed. At 64 MHz, the routed clock summary reported
 +4.631 ns setup slack and +0.086 ns hold slack on the constrained paths.
 Memory usage was 128 of 142 blocks. Board-level SPI timing remains open.
+
+## Board startup and capture reset
+
+The Efinity top level is `ienta_board`. The MCU controls `capture_reset_n`
+on T13Q100F3 package pin 48, resource `GPIOB_RXN09`, in 3.3 V bank 4A.
+The schematic calls for an external pull-down so capture stays in reset
+while the MCU pin is high-impedance.
+
+Driving the input low asserts the internal reset even with the ADC clock
+stopped. After the MCU drives it high, the synchronizer releases reset just
+after the second rising ADC clock edge. Synchronous capture logic resumes
+on the third edge. The wrapper test also checks that reset disables the
+MISO output driver while chip select is asserted and the clock is stopped.
+
+The routed board wrapper used 128 of 142 RAM blocks. At 64 MHz the internal
+clock summary reported +5.525 ns setup slack and +0.119 ns hold slack.
+Power-up behavior and SPI timing on physical hardware remain to be verified.
