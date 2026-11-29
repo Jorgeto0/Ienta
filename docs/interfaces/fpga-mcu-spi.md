@@ -1,0 +1,52 @@
+# FPGA–MCU clip readout over SPI
+
+Status: proposed for RTL simulation. MCU part number, pin assignments, and
+maximum SPI clock frequency remain open.
+
+## Bus and framing
+
+The MCU drives CS_n, SCLK, and MOSI. The FPGA drives MISO while selected.
+Use SPI mode 0, MSB first. One assertion of CS_n carries one command.
+The MCU polls status to discover frozen banks.
+
+| Command | MOSI bytes | MISO response |
+|---|---|---|
+| STATUS | `01 00` | During the second byte, bit 0 is A ready and bit 1 is B ready. Other bits are zero. |
+| READ | `02 bank index_hi index_lo` followed by dummy bytes | Starting with the first dummy byte, return consecutive 16-bit words, high byte first. |
+| RELEASE | `03 bank` | No payload. Release only the selected frozen bank after a complete command. |
+
+Bank `00` selects A and `01` selects B. The index is a zero-based word
+index from 0 through 16383. Index 0 is the oldest sample. Each word carries
+the ADC sample in bits 11:0 and overrange in bit 12. Bits 15:13 are zero.
+
+## Read and release behavior
+
+READ leaves the bank frozen. Raising CS_n ends the transaction, including a
+partial word. A new READ starts at its supplied index. Reads from a bank
+that is still capturing, or beyond the end of a clip, return zero.
+
+The MCU releases a bank after consuming its clip. An incomplete RELEASE,
+an invalid bank number, or an unknown opcode has no effect on either bank.
+A valid release crosses into the capture clock domain exactly once.
+
+## First acceptance test
+
+1. Freeze both banks with distinguishable sample sequences.
+2. Read part of A, then raise CS_n halfway through a word.
+3. Poll STATUS. Both banks must still be ready.
+4. Restart A at index 0 and compare all 32768 returned bytes with the
+   expected samples and overrange flags.
+5. Abort a RELEASE before the bank byte completes. Both clips must remain ready.
+6. Send a complete RELEASE for A. Poll until A clears, then read B and
+   verify every word against its original sequence.
+
+## STATUS verification
+
+At 4 MHz SPI in simulation, the top-level test read 00, 01, 03, 02, and 00
+as the capture banks froze and were released. Release pulses were applied
+through the synchronous capture inputs. The standalone SPI test also verified
+a stable status snapshot, recovery from an interrupted opcode, and MISO enable.
+
+Efinity routed this revision at a 64 MHz internal clock with +5.789 ns setup
+slack and +0.119 ns hold slack on the constrained paths. RAM usage was
+128 of 142 blocks. Physical SPI pin assignments and board timing remain open.

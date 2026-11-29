@@ -15,7 +15,12 @@ module ienta_capture (
     input  wire        ring_read_bank,
     output wire        clip_ready_b,
     input  wire        release_a,
-    input  wire        release_b
+    input  wire        release_b,
+    input  wire        spi_cs_n,
+    input  wire        spi_sclk,
+    input  wire        spi_mosi,
+    output wire        spi_miso,
+    output wire        spi_miso_oe
 );
     wire [11:0] sample;
     wire        sample_ovr;
@@ -112,4 +117,10 @@ module ienta_capture (
         else
             count <= count + 8'd1;
     end
+    clip_spi u_spi (
+        .clk(clk), .reset(reset),
+        .spi_cs_n(spi_cs_n), .spi_sclk(spi_sclk), .spi_mosi(spi_mosi),
+        .spi_miso(spi_miso), .spi_miso_oe(spi_miso_oe),
+        .ready_a(clip_ready), .ready_b(clip_ready_b)
+    );
 endmodule
