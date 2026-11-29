@@ -53,12 +53,13 @@ module ienta_capture (
             sample_valid <= 1'b1;
     end
 
+    wire spi_trigger_pulse;
     reg trigger_for_sample;
     always @(posedge clk) begin
         if (reset)
             trigger_for_sample <= 1'b0;
         else
-            trigger_for_sample <= trigger_in;
+            trigger_for_sample <= trigger_in || spi_trigger_pulse;
     end
 
     // Release is synchronous and valid only for a frozen bank.
@@ -133,6 +134,7 @@ module ienta_capture (
         .ready_a(clip_ready), .ready_b(clip_ready_b),
         .read_request(spi_read_request), .read_bank(spi_read_bank),
         .read_index(spi_read_index), .read_word(ring_read_word),
-        .release_a_pulse(spi_release_a), .release_b_pulse(spi_release_b)
+        .release_a_pulse(spi_release_a), .release_b_pulse(spi_release_b),
+        .trigger_pulse(spi_trigger_pulse)
     );
 endmodule

@@ -14,6 +14,7 @@ The MCU polls status to discover frozen banks.
 | STATUS | `01 00` | During the second byte, bit 0 is A ready and bit 1 is B ready. Other bits are zero. |
 | READ | `02 bank index_hi index_lo` followed by dummy bytes | Starting with the first dummy byte, return consecutive 16-bit words, high byte first. |
 | RELEASE | `03 bank` | No payload. Release only the selected frozen bank after a complete command. |
+| TRIGGER | `04` | Request one diagnostic capture on receipt of the eighth opcode bit. Bank eligibility follows the capture controller rules. |
 
 Bank `00` selects A and `01` selects B. The index is a zero-based word
 index from 0 through 16383. Index 0 is the oldest sample. Each word carries
@@ -104,3 +105,18 @@ enable is `spi_miso_oe`. Both paths are unregistered.
 With these assignments, the routed 64 MHz internal clock summary reported
 +4.944 ns setup slack and +0.119 ns hold slack. RAM usage was 128 of 142
 blocks. Board-level SPI timing remains open.
+
+## Diagnostic trigger verification
+
+At 4 MHz simulated SPI, an opcode aborted after seven bits produced no capture.
+A complete `04` requested one capture. Additional opcode bytes under the same
+chip selection produced no second capture. The test then read and released
+the frozen clip over SPI.
+
+With ADC data changing every capture clock, readback at indices 8191, 8192,
+and 8193 matched the samples before, on, and after the edge that sampled the
+decoded trigger pulse. The READ verification command above runs this test.
+
+All 12 RTL testbenches passed. At 64 MHz, the routed clock summary reported
++4.631 ns setup slack and +0.086 ns hold slack on the constrained paths.
+Memory usage was 128 of 142 blocks. Board-level SPI timing remains open.

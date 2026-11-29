@@ -183,6 +183,102 @@ module tb_top_spi_read;
         release_bank(8'h01);
         expect_status(8'h00);
         $display("PASS: SPI RELEASE rejects partial and invalid commands; releasing A preserves all 16384 B words");
+        // Both banks have been released. Use a known ADC word for this
+        // diagnostic transaction, and keep the external trigger inactive.
+        @(negedge clk);
+        trigger_in = 0;
+        adc = 12'h5A3;
+        ovr = 1;
+        repeat (DEPTH + 2) @(posedge clk);
+
+        // First seven bits of 0x04, MSB first: 0000010.
+        select_device();
+        for (i = 7; i >= 1; i = i - 1) begin
+            mosi = (8'h04 >> i) & 1;
+            #125; sclk = 1;
+            #125; sclk = 0;
+        end
+        deselect_device();
+        repeat (HALF + 4) @(posedge clk);
+        expect_status(8'h00);
+
+        select_device();
+        spi_byte(8'h04, partial);
+        // Keep CS asserted past A's freeze. A repeated opcode in this
+        // same transaction must not start a second clip in bank B.
+        repeat (HALF + 4) @(posedge clk);
+        spi_byte(8'h04, partial);
+        spi_byte(8'h04, partial);
+        deselect_device();
+        repeat (HALF + 4) @(posedge clk);
+        expect_status(8'h01);
+
+        begin_read(0, HALF);
+        expect_word(HALF, 16'h15A3);
+        deselect_device();
+        release_bank(0);
+        expect_status(8'h00);
+        $display("PASS: SPI TRIGGER rejects seven bits, captures once per selection, and supports read and release");
+        begin : check_spi_trigger_alignment
+            integer n;
+            integer pulse_count;
+            reg [15:0] previous_word, before_trigger, at_trigger, after_trigger;
+            reg take_next;
+
+            // Reset arbitration so the first accepted trigger selects A.
+            @(negedge clk);
+            reset = 1;
+            trigger_in = 0;
+            repeat (3) @(negedge clk);
+            reset = 0;
+            pulse_count = 0;
+            take_next = 0;
+            previous_word = 0;
+
+            fork
+                begin
+                    // Drive on falling edges, leaving the ADC pins stable
+                    // when the capture register samples on rising edges.
+                    for (n = 0; n < DEPTH + 1024; n = n + 1) begin
+                        @(negedge clk);
+                        adc = n[11:0];
+                        ovr = n[0];
+                    end
+                end
+                begin
+                    repeat (HALF + 32) @(posedge clk);
+                    select_device();
+                    spi_byte(8'h04, partial);
+                    deselect_device();
+                end
+                begin
+                    repeat (DEPTH + 1026) begin
+                        @(posedge clk);
+                        if (take_next) begin
+                            after_trigger = {3'b000, ovr, adc};
+                            take_next = 0;
+                        end
+                        if (dut.spi_trigger_pulse === 1'b1) begin
+                            pulse_count = pulse_count + 1;
+                            before_trigger = previous_word;
+                            at_trigger = {3'b000, ovr, adc};
+                            take_next = 1;
+                        end
+                        previous_word = {3'b000, ovr, adc};
+                    end
+                end
+            join
+
+            if (pulse_count != 1)
+                $fatal(1, "Expected one decoded SPI trigger pulse, saw %0d", pulse_count);
+            expect_status(8'h01);
+            begin_read(0, HALF - 1);
+            expect_word(HALF - 1, before_trigger);
+            expect_word(HALF,     at_trigger);
+            expect_word(HALF + 1, after_trigger);
+            deselect_device();
+            $display("PASS: SPI trigger aligned to ADC pins at clip indices 8191, 8192, and 8193");
+        end
         $finish;
     end
 endmodule

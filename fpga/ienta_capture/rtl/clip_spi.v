@@ -13,7 +13,8 @@ module clip_spi (
     output reg  [13:0] read_index,
     input  wire [15:0] read_word,
     output reg  release_a_pulse,
-    output reg  release_b_pulse
+    output reg  release_b_pulse,
+    output reg  trigger_pulse
 );
     reg [1:0] cs_sync;
     reg [1:0] sclk_sync;
@@ -70,6 +71,7 @@ module clip_spi (
             read_request  <= 0;
             release_a_pulse <= 1'b0;
             release_b_pulse <= 1'b0;
+            trigger_pulse <= 1'b0;
             fetch_pending <= 0;
             read_bank     <= 0;
             read_index    <= 0;
@@ -80,6 +82,7 @@ module clip_spi (
             read_request  <= 1'b0;
             release_a_pulse <= 1'b0;
             release_b_pulse <= 1'b0;
+            trigger_pulse <= 1'b0;
             fetch_pending <= read_request;
             if (fetch_pending)
                 tx_shift <= read_word;
@@ -102,6 +105,10 @@ module clip_spi (
                                 end
                                 8'h02: state <= BANK;
                                 8'h03: state <= RELEASE_BANK;
+                                8'h04: begin
+                                    trigger_pulse <= 1'b1;
+                                    state <= DONE;
+                                end
                                 default: state <= DONE;
                             endcase
                         end
