@@ -84,3 +84,23 @@ to `00`. The READ verification command above also runs these checks.
 All 12 testbenches passed. The routed 64 MHz clock summary reported
 +4.971 ns setup slack and +0.119 ns hold slack on the constrained paths.
 Memory usage was 128 of 142 blocks.
+
+## FPGA package pin assignments
+
+The Trion T13Q100F3 uses four bank 4A pads for SPI. Interface Designer
+configures all four for 3.3 V LVTTL / LVCMOS. The schematic must supply
+3.3 V to VCCIO4A to match this configuration.
+
+| Signal | FPGA package pin | Resource | Direction |
+|---|---:|---|---|
+| MISO | 43 | GPIOB_RXN03 | FPGA to MCU while selected |
+| MOSI | 44 | GPIOB_RXP03 | MCU to FPGA |
+| SCLK | 46 | GPIOB_RXP06 | MCU to FPGA |
+| CS_n | 47 | GPIOB_RXN06 | MCU to FPGA |
+
+Pin 43 uses one inout pad. Its output data is `spi_miso` and its output
+enable is `spi_miso_oe`. Both paths are unregistered.
+
+With these assignments, the routed 64 MHz internal clock summary reported
++4.944 ns setup slack and +0.119 ns hold slack. RAM usage was 128 of 142
+blocks. Board-level SPI timing remains open.
