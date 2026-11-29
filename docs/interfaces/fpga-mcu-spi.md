@@ -50,3 +50,24 @@ a stable status snapshot, recovery from an interrupted opcode, and MISO enable.
 Efinity routed this revision at a 64 MHz internal clock with +5.789 ns setup
 slack and +0.119 ns hold slack on the constrained paths. RAM usage was
 128 of 142 blocks. Physical SPI pin assignments and board timing remain open.
+
+## READ verification
+
+At 4 MHz SPI in RTL simulation, the testbench interrupted a read between
+the two bytes of a word, confirmed the bank remained ready, and restarted
+at index zero. It checked all 16,384 words of each frozen bank through MISO,
+including byte order, then switched back to A and verified its original
+first word. Reads from an active bank, an invalid bank number, and an
+out-of-range index returned zero. A burst past the last word also returned zero.
+
+Run from the repository root:
+
+```bash
+cd fpga/ienta_capture
+iverilog -g2012 -s tb_top_spi_read -o /tmp/ienta_top_spi_read.vvp \
+  rtl/*.v sim/tb_top_spi_read.sv && vvp /tmp/ienta_top_spi_read.vvp
+```
+
+The routed 64 MHz clock summary reported +4.521 ns setup slack and +0.119 ns
+hold slack. The design used 128 of 142 RAM blocks. Board-level SPI timing
+remains open.

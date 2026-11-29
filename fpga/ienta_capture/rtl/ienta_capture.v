@@ -72,9 +72,17 @@ module ienta_capture (
     // clip_start_addr retains its original meaning for bank A.
     assign clip_start_addr = next_a;
 
+    wire spi_read_request;
+    wire spi_read_bank;
+    wire [13:0] spi_read_index;
+
+    wire read_enable = spi_read_request || ring_read_enable;
+    wire selected_bank = spi_read_request ? spi_read_bank : ring_read_bank;
+    wire [13:0] selected_index = spi_read_request ? spi_read_index : ring_read_addr;
+
     // Live reads use physical addresses. Frozen reads use clip indices.
-    wire [13:0] address_a = clip_ready   ? next_a + ring_read_addr : ring_read_addr;
-    wire [13:0] address_b = clip_ready_b ? next_b + ring_read_addr : ring_read_addr;
+    wire [13:0] address_a = clip_ready   ? next_a + selected_index : selected_index;
+    wire [13:0] address_b = clip_ready_b ? next_b + selected_index : selected_index;
 
     dual_clip_control u_trigger (
         .clk(clk), .reset_a(reset_a), .reset_b(reset_b),
@@ -88,7 +96,7 @@ module ienta_capture (
     adc_ring_buffer u_ring_a (
         .clk(clk), .reset(reset_a), .write_enable(write_a),
         .sample(sample), .sample_ovr(sample_ovr),
-        .read_enable(ring_read_enable && !ring_read_bank),
+        .read_enable(read_enable && !selected_bank),
         .read_addr(address_a), .read_word(word_a),
         .next_write_addr(next_a), .full(full_a)
     );
@@ -96,7 +104,7 @@ module ienta_capture (
     adc_ring_buffer u_ring_b (
         .clk(clk), .reset(reset_b), .write_enable(write_b),
         .sample(sample), .sample_ovr(sample_ovr),
-        .read_enable(ring_read_enable && ring_read_bank),
+        .read_enable(read_enable && selected_bank),
         .read_addr(address_b), .read_word(word_b),
         .next_write_addr(next_b), .full(full_b)
     );
@@ -105,8 +113,8 @@ module ienta_capture (
     always @(posedge clk) begin
         if (reset)
             read_bank_q <= 1'b0;
-        else if (ring_read_enable)
-            read_bank_q <= ring_read_bank;
+        else if (read_enable)
+            read_bank_q <= selected_bank;
     end
 
     assign ring_read_word = read_bank_q ? word_b : word_a;
@@ -121,6 +129,8 @@ module ienta_capture (
         .clk(clk), .reset(reset),
         .spi_cs_n(spi_cs_n), .spi_sclk(spi_sclk), .spi_mosi(spi_mosi),
         .spi_miso(spi_miso), .spi_miso_oe(spi_miso_oe),
-        .ready_a(clip_ready), .ready_b(clip_ready_b)
+        .ready_a(clip_ready), .ready_b(clip_ready_b),
+        .read_request(spi_read_request), .read_bank(spi_read_bank),
+        .read_index(spi_read_index), .read_word(ring_read_word)
     );
 endmodule
