@@ -153,3 +153,24 @@ cd fpga/ienta_capture
 iverilog -g2012 -s tb_ienta_board_clip -o /tmp/ienta_board_clip.vvp \
   rtl/*.v sim/tb_ienta_board_clip.sv && vvp /tmp/ienta_board_clip.vvp
 ```
+
+## ESP32-S3 module connections
+
+Rev A schematic allocation for ESP32-S3-WROOM-1-N8R8 and Trion T13Q100F3.
+The MCU is the SPI controller. All five nets use the 3.3 V interface.
+
+| Net | ESP32 GPIO | Module pad | FPGA package pin |
+|---|---|---:|---:|
+| spi_cs_n | GPIO10 | 18 | 47 |
+| spi_mosi | GPIO11 | 19 | 44 |
+| spi_sclk | GPIO12 | 20 | 46 |
+| spi_miso | GPIO13 | 21 | 43 |
+| capture_reset_n | GPIO4 | 4 | 48 |
+
+Provide an external pull-up on spi_cs_n and an external pull-down on
+capture_reset_n. Firmware initializes chip select high and clock low before
+driving capture_reset_n high. Initial bring-up uses SPI2, mode 0, at 4 MHz.
+Hardware verification is pending.
+
+Module reference: Espressif ESP32-S3-WROOM-1 / WROOM-1U datasheet, Pin Definitions.
+https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
