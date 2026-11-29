@@ -80,6 +80,14 @@ module tb_top_spi_read;
     endtask
 
     localparam B_BASE = 50003;
+    task automatic release_bank(input [7:0] bank_id);
+        reg [7:0] ignored;
+        select_device();
+        spi_byte(8'h03, ignored);
+        spi_byte(bank_id, ignored);
+        deselect_device();
+    endtask
+
     integer i;
     reg [15:0] stimulus;
     reg [7:0] partial;
@@ -148,6 +156,33 @@ module tb_top_spi_read;
         expect_status(8'h03);
 
         $display("PASS: full bank B SPI read, return to A, and zero for active bank, invalid bank, and invalid index");
+        // Send seven zero bits of bank A's ID, then abort before the eighth.
+        select_device();
+        spi_byte(8'h03, partial);
+        repeat (7) begin
+            mosi = 0;
+            #125; sclk = 1;
+            #125; sclk = 0;
+        end
+        deselect_device();
+        expect_status(8'h03);
+
+        // An invalid bank must also leave both clips available.
+        release_bank(8'h02);
+        expect_status(8'h03);
+
+        release_bank(8'h00);
+        expect_status(8'h02);
+
+        // Releasing A must preserve B's entire frozen clip.
+        begin_read(1, 0);
+        for (i = 0; i < DEPTH; i = i + 1)
+            expect_word(i, input_word(B_BASE + FIRST + i));
+        deselect_device();
+
+        release_bank(8'h01);
+        expect_status(8'h00);
+        $display("PASS: SPI RELEASE rejects partial and invalid commands; releasing A preserves all 16384 B words");
         $finish;
     end
 endmodule

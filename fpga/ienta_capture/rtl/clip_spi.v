@@ -11,7 +11,9 @@ module clip_spi (
     output reg  read_request,
     output reg  read_bank,
     output reg  [13:0] read_index,
-    input  wire [15:0] read_word
+    input  wire [15:0] read_word,
+    output reg  release_a_pulse,
+    output reg  release_b_pulse
 );
     reg [1:0] cs_sync;
     reg [1:0] sclk_sync;
@@ -41,7 +43,8 @@ module clip_spi (
                INDEX_LOW  = 3'd3,
                SEND_HIGH  = 3'd4,
                SEND_LOW   = 3'd5,
-               DONE       = 3'd6;
+               DONE       = 3'd6,
+               RELEASE_BANK = 3'd7;
 
     reg [2:0] state;
     reg [2:0] bit_count;
@@ -65,6 +68,8 @@ module clip_spi (
             index_high    <= 0;
             tx_shift      <= 0;
             read_request  <= 0;
+            release_a_pulse <= 1'b0;
+            release_b_pulse <= 1'b0;
             fetch_pending <= 0;
             read_bank     <= 0;
             read_index    <= 0;
@@ -73,6 +78,8 @@ module clip_spi (
             // The ring samples read_request on the next capture clock.
             // Its registered word is available on the clock after that.
             read_request  <= 1'b0;
+            release_a_pulse <= 1'b0;
+            release_b_pulse <= 1'b0;
             fetch_pending <= read_request;
             if (fetch_pending)
                 tx_shift <= read_word;
@@ -94,6 +101,7 @@ module clip_spi (
                                     state <= DONE;
                                 end
                                 8'h02: state <= BANK;
+                                8'h03: state <= RELEASE_BANK;
                                 default: state <= DONE;
                             endcase
                         end
@@ -104,6 +112,12 @@ module clip_spi (
                             end else begin
                                 state <= DONE;
                             end
+                        end
+                        RELEASE_BANK: begin
+                            // This branch runs only after all eight bank bits arrive.
+                            release_a_pulse <= (received_byte == 8'h00) && ready_a;
+                            release_b_pulse <= (received_byte == 8'h01) && ready_b;
+                            state <= DONE;
                         end
                         INDEX_HIGH: begin
                             index_high <= received_byte;

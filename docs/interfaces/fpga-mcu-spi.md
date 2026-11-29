@@ -71,3 +71,16 @@ iverilog -g2012 -s tb_top_spi_read -o /tmp/ienta_top_spi_read.vvp \
 The routed 64 MHz clock summary reported +4.521 ns setup slack and +0.119 ns
 hold slack. The design used 128 of 142 RAM blocks. Board-level SPI timing
 remains open.
+
+## RELEASE verification
+
+At 4 MHz simulated SPI, ending a RELEASE transaction after seven bits of
+the bank byte left both clips ready. An invalid bank ID also left both ready.
+A complete `03 00` released A and changed STATUS from `03` to `02`. The test
+then read all 16,384 words of B through MISO and checked each against the
+original ADC sequence. A complete `03 01` released B and returned STATUS
+to `00`. The READ verification command above also runs these checks.
+
+All 12 testbenches passed. The routed 64 MHz clock summary reported
++4.971 ns setup slack and +0.119 ns hold slack on the constrained paths.
+Memory usage was 128 of 142 blocks.

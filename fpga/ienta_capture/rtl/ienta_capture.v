@@ -62,8 +62,9 @@ module ienta_capture (
     end
 
     // Release is synchronous and valid only for a frozen bank.
-    wire reset_a = reset || (release_a && clip_ready);
-    wire reset_b = reset || (release_b && clip_ready_b);
+    wire spi_release_a, spi_release_b;
+    wire reset_a = reset || ((release_a || spi_release_a) && clip_ready);
+    wire reset_b = reset || ((release_b || spi_release_b) && clip_ready_b);
     wire write_a, write_b;
     wire full_a, full_b;
     wire [13:0] next_a, next_b;
@@ -131,6 +132,7 @@ module ienta_capture (
         .spi_miso(spi_miso), .spi_miso_oe(spi_miso_oe),
         .ready_a(clip_ready), .ready_b(clip_ready_b),
         .read_request(spi_read_request), .read_bank(spi_read_bank),
-        .read_index(spi_read_index), .read_word(ring_read_word)
+        .read_index(spi_read_index), .read_word(ring_read_word),
+        .release_a_pulse(spi_release_a), .release_b_pulse(spi_release_b)
     );
 endmodule
