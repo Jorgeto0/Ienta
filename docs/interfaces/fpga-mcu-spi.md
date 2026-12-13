@@ -1,7 +1,6 @@
 # FPGA–MCU clip readout over SPI
 
-Status: proposed for RTL simulation. MCU part number, pin assignments, and
-maximum SPI clock frequency remain open.
+Rev A uses an ESP32-S3-WROOM-1-N8R8 and a Trion T13. The board wrapper supports diagnostic capture. The maximum reliable SPI rate needs a bench measurement.
 
 ## Bus and framing
 

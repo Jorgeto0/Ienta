@@ -1,0 +1,140 @@
+Previous,Current,Sheet,Value,Footprint,Manufacturer,Manufacturer Part Number
+L1,L1,01_power_supply,2.2uH,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Coilcraft,XAL4020-222MEC
+TP2,TP1,01_power_supply,+1V2,TestPoint:TestPoint_Pad_D1.5mm,,
+U4,U1,01_power_supply,TLV62569PDDC,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TLV62569PDDCR
+R25,R1,01_power_supply,100k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07100KL
+C36,C1,01_power_supply,6.8p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A6R8CAT2A
+C35,C2,01_power_supply,4.7u,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R8BB475
+C37,C3,01_power_supply,10u,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE
+R26,R2,01_power_supply,100k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07100KL
+J4,J1,01_power_supply,B2B-PH-K,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,JST,B2B-PH-K-S(LF)(SN)
+TP5,TP2,01_power_supply,+5V,TestPoint:TestPoint_Pad_D1.5mm,,
+C44,C4,01_power_supply,10u,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE
+TP6,TP3,01_power_supply,GND,TestPoint:TestPoint_Pad_D1.5mm,,
+L2,L2,01_power_supply,2.2uH,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Coilcraft,XAL4020-222MEC
+TP3,TP4,01_power_supply,+1V8,TestPoint:TestPoint_Pad_D1.5mm,,
+U5,U2,01_power_supply,TLV62569PDDC,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TLV62569PDDCR
+R27,R3,01_power_supply,200k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07200KL
+C39,C5,01_power_supply,6.8p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A6R8CAT2A
+C38,C6,01_power_supply,4.7u,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R8BB475
+C40,C7,01_power_supply,10u,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE
+R28,R4,01_power_supply,100k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07100KL
+C45,C8,01_power_supply,100n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB104
+R32,R5,01_power_supply,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+R31,R6,01_power_supply,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+U7,U3,01_power_supply,TPS3808G12,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS3808G12DBVR
+C47,C9,01_power_supply,130p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A131JAT2A
+L3,L3,01_power_supply,2.2uH,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Coilcraft,XAL4020-222MEC
+TP4,TP5,01_power_supply,+3V3,TestPoint:TestPoint_Pad_D1.5mm,,
+U6,U4,01_power_supply,TLV62569PDDC,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TLV62569PDDCR
+R29,R7,01_power_supply,453k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07453KL
+C42,C10,01_power_supply,6.8p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A6R8CAT2A
+C41,C11,01_power_supply,4.7u,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KKX7R8BB475
+C43,C12,01_power_supply,10u,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE
+R30,R8,01_power_supply,100k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07100KL
+C46,C13,01_power_supply,100n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB104
+R33,R9,01_power_supply,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+U8,U5,01_power_supply,TPS3808G33,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS3808G33DBVR
+J5,J2,02_analog_front_end,HF+,Connector_Coaxial:SMA_Amphenol_132134_Vertical,Amphenol RF,132134
+C48,C14,02_analog_front_end,100n,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KRX7R9BB104
+R34,R10,02_analog_front_end,0,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603JR-070RL
+L4,L4,02_analog_front_end,390nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-391XGRC
+L5,L5,02_analog_front_end,560nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-561XGRC
+L6,L6,02_analog_front_end,390nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-391XGRC
+R38,R11,02_analog_front_end,4.99,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-074R99L
+R36,R12,02_analog_front_end,49.9,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0749R9L
+C50,C15,02_analog_front_end,27p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A270JAT2A
+C51,C16,02_analog_front_end,110p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A111JAT2A
+C52,C17,02_analog_front_end,110p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A111JAT2A
+C53,C18,02_analog_front_end,22p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A220JAT2A
+C54,C19,02_analog_front_end,3.3p,Capacitor_SMD:C_0603_1608Metric,KYOCERA AVX,06035A3R3CAT2A
+R37,R13,02_analog_front_end,49.9,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0749R9L
+J6,J3,02_analog_front_end,HF-,Connector_Coaxial:SMA_Amphenol_132134_Vertical,Amphenol RF,132134
+C49,C20,02_analog_front_end,100n,Capacitor_SMD:C_0805_2012Metric,YAGEO,CC0805KRX7R9BB104
+R35,R14,02_analog_front_end,0,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603JR-070RL
+L7,L7,02_analog_front_end,390nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-391XGRC
+L8,L8,02_analog_front_end,560nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-561XGRC
+L9,L9,02_analog_front_end,390nH,Inductor_SMD:L_0805_2012Metric,Coilcraft,0805CS-391XGRC
+R39,R15,02_analog_front_end,4.99,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-074R99L
+C57,C21,02_analog_front_end,1u,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R8BB105
+C58,C22,02_analog_front_end,1u,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R8BB105
+C56,C23,02_analog_front_end,220n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R8BB224
+R43,R16,02_analog_front_end,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+J7,J4,02_analog_front_end,LF IN,Connector_Coaxial:SMA_Amphenol_132134_Vertical,Amphenol RF,132134
+R40,R17,02_analog_front_end,1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD071KL
+C55,C24,02_analog_front_end,10n,Capacitor_SMD:C_0603_1608Metric,Murata Electronics,GRM1885C1H103JA01D
+R41,R18,02_analog_front_end,1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD071KL
+U9,U6,02_analog_front_end,ADS131M02IPW,Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm,Texas Instruments,ADS131M02IPWR
+TP7,TP6,02_analog_front_end,DRDY,TestPoint:TestPoint_Pad_D1.5mm,,
+C59,C25,02_analog_front_end,100n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB104
+X2,X1,02_analog_front_end,ASEMB-8.192MHZ-EC,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,Abracon,ASEMB-8.192MHZ-EC
+R42,R19,02_analog_front_end,33,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0733RL
+R44,R20,02_analog_front_end,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+C6,C26,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C5,C27,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C4,C28,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C3,C29,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C2,C30,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C1,C31,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C7,C32,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C8,C33,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C12,C34,03_adc_and_sample_clock,10n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB103
+C9,C35,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+R1,R21,03_adc_and_sample_clock,4k99,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-074K99L
+X1,X2,03_adc_and_sample_clock,ASDMB-64.000MHZ-XY,Oscillator:Oscillator_SMD_Abracon_ASDMB-4Pin_2.5x2.0mm,Abracon,ASDMB-64.000MHZ-XY
+C10,C36,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C11,C37,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+U1,U7,03_adc_and_sample_clock,ADS4122IRGZR_CMOS,Texas_Instruments:ADS4122_RGZ0048D,Texas Instruments,ADS4122IRGZR
+R2,R22,03_adc_and_sample_clock,3k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-073KL
+R3,R23,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R4,R24,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+U2,U8,04_fpga_capture,T13Q100F3I4,Efinix:T13Q100F3_LQFP100_14x14mm_P0.5mm,Efinix,T13Q100F3I4
+J1,J5,04_fpga_capture,FPGA_PROG,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Samtec,TSW-108-07-G-S
+R12,R25,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R11,R26,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R10,R27,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R9,R28,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R8,R29,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R5,R30,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R6,R31,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R7,R32,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R13,R33,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R14,R34,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R15,R35,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R16,R36,04_fpga_capture,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+TP1,TP7,04_fpga_capture,nstatus,TestPoint:TestPoint_Pad_D1.5mm,,
+C24,C38,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C25,C39,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C26,C40,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C27,C41,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C28,C42,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C21,C43,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C22,C44,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C23,C45,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C29,C46,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C30,C47,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C31,C48,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C13,C49,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C14,C50,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C15,C51,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C16,C52,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C17,C53,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C18,C54,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C19,C55,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C20,C56,04_fpga_capture,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C32,C57,05_mcu_and_communications,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
+C33,C58,05_mcu_and_communications,10u,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21B106KOQNNNE
+C34,C59,05_mcu_and_communications,1u,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R8BB105
+R17,R37,05_mcu_and_communications,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+R18,R38,05_mcu_and_communications,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
+SW1,SW1,05_mcu_and_communications,SW_RESET,Button_Switch_SMD:SW_SPST_B3U-1000P,Omron,B3U-1000P
+SW2,SW2,05_mcu_and_communications,SW_BOOT,Button_Switch_SMD:SW_SPST_B3U-1000P,Omron,B3U-1000P
+U3,U9,05_mcu_and_communications,ESP32-S3-WROOM-1-N8R8,RF_Module:ESP32-S3-WROOM-1,Espressif Systems,ESP32-S3-WROOM-1-N8R8
+R24,R39,05_mcu_and_communications,15k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0715KL
+R23,R40,05_mcu_and_communications,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+R21,R41,05_mcu_and_communications,5.1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-075K1L
+J3,J6,05_mcu_and_communications,UART_3V3,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S
+R22,R42,05_mcu_and_communications,5.1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-075K1L
+R19,R43,05_mcu_and_communications,22,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0722RL
+J2,J7,05_mcu_and_communications,USB-C USB2.0,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT,USB4105-GF-A-120
+R20,R44,05_mcu_and_communications,22,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0722RL
