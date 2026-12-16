@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "Ienta_ADC") (type "KiCad") (uri "${KIPRJMOD}/libraries/Texas_Instruments/Ienta_ADC.kicad_sym") (options "") (descr ""))
 	(lib (name "Ienta_FPGA") (type "KiCad") (uri "${KIPRJMOD}/libraries/Efinix/Ienta_FPGA.kicad_sym") (options "") (descr ""))
+	(lib (name "RevA") (type "KiCad") (uri "${KIPRJMOD}/libraries/RevA/RevA.kicad_sym") (options "") (descr ""))
 )

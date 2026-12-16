@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "Texas_Instruments") (type "KiCad") (uri "${KIPRJMOD}/libraries/Texas_Instruments/Texas_Instruments.pretty") (options "") (descr ""))
 	(lib (name "Efinix") (type "KiCad") (uri "${KIPRJMOD}/libraries/Efinix/Efinix.pretty") (options "") (descr ""))
+	(lib (name "RevA") (type "KiCad") (uri "${KIPRJMOD}/libraries/RevA/RevA.pretty") (options "") (descr ""))
 )

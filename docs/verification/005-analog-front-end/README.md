@@ -38,3 +38,17 @@ Configure high-resolution mode with OSR 256 and [X1 at 8.192 MHz](https://abraco
 The [ESP32 module pin table](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=11) and the local KiCad netlist establish the pad allocation. DRDY also reaches U8 pin 49. The installed Efinity 2026.1 T13Q100F3 database and project symbol identify GPIOB_RXP09. Confirm in Interface Designer before layout. The schematic reserves this pin. FPGA constraints, synchronizer, timestamp logic and MCU acquisition firmware remain pending.
 
 The two sample clocks are independent. Timestamp DRDY edges in the HF timebase and calibrate the delay and drift against a shared generator marker. Do not assume fixed phase. Initial characterization targets are ≤1% calibrated RMS error and ≤1° residual phase error at 50 and 60 Hz. Check multiple amplitudes and temperatures, compare against a calibrated reference and record uncertainty before claiming performance.
+
+## Filter sensitivity and clock budget
+
+Run [margins.py](margins.py) for 2,048 combinations of high and low component values. The stress model varies six inductors by 2%, C15 through C18 by 5% and C19 by 0.25 pF. The model assumes differential symmetry and fixed input capacitance. It cannot represent common-mode conversion or parasitic coupling.
+
+| Input / first image | Predicted gain | Equal-amplitude separation |
+| --- | ---: | ---: |
+| 15 / 49 MHz | -0.05 to -0.01 dB | 36.12 to 40.24 dB |
+| 20 / 44 MHz | -0.10 to -0.01 dB | 29.44 to 33.53 dB |
+| 25 / 39 MHz | -1.90 to -0.39 dB | 21.34 to 24.32 dB |
+
+Start with band-limited inputs through 20 MHz. Measure swept tones separately at each pair, then combine unequal levels and repeat with radio activity. This initial test range leaves the physical ladder unchanged. Digital filtering cannot remove an interferer already folded onto a wanted tone.
+
+For a provisional jitter-only SNR of 70 dB, total RMS timing uncertainty must stay below 2.52 ps at 20 MHz or 2.01 ps at 25 MHz. Include the ADC aperture, oscillator and distribution. Characterize X2 before accepting the clock design.

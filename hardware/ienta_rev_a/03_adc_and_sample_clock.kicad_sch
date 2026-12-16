@@ -1271,7 +1271,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Oscillator:ASDMB-xxxMHz"
+		(symbol "RevA:DSC1001D"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1287,7 +1287,7 @@
 					)
 				)
 			)
-			(property "Value" "ASDMB-xxxMHz"
+			(property "Value" "DSC1001DI2-064.0000"
 				(at 11.43 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1297,7 +1297,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASDMB-4Pin_2.5x2.0mm"
+			(property "Footprint" "RevA:DSC1001D_2520"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1308,7 +1308,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://abracon.com/Oscillators/ASDMB.pdf"
+			(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/DSC1001_Datasheet.pdf"
 				(at 7.62 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1319,7 +1319,7 @@
 					)
 				)
 			)
-			(property "Description" "1.8-3.3V SMD Ultra Miniature Crystal Clock Oscillator, Abracon"
+			(property "Description" "64 MHz CMOS MEMS oscillator, active low standby"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1341,7 +1341,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Oscillator*SMD*Abracon*ASDMB*2.5x2.0mm*"
+			(property "ki_fp_filters" "DSC1001D*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1352,7 +1352,7 @@
 					)
 				)
 			)
-			(symbol "ASDMB-xxxMHz_1_1"
+			(symbol "DSC1001D_1_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -1380,7 +1380,7 @@
 				(pin input line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "Standby"
+					(name "~{STBY}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5967,7 +5967,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Oscillator:ASDMB-xxxMHz")
+		(lib_id "RevA:DSC1001D")
 		(at 59.69 69.85 0)
 		(unit 1)
 		(body_style 1)
@@ -5987,7 +5987,7 @@
 				)
 			)
 		)
-		(property "Value" "ASDMB-64.000MHZ-XY"
+		(property "Value" "DSC1001DI2-064.0000"
 			(at 48.768 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5997,7 +5997,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASDMB-4Pin_2.5x2.0mm"
+		(property "Footprint" "RevA:DSC1001D_2520"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6008,7 +6008,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://abracon.com/Oscillators/ASDMB.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/DSC1001_Datasheet.pdf"
 			(at 67.31 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6019,7 +6019,7 @@
 				)
 			)
 		)
-		(property "Description" "1.8-3.3V SMD Ultra Miniature Crystal Clock Oscillator, Abracon"
+		(property "Description" "64 MHz CMOS MEMS oscillator, active low standby"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6030,7 +6030,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Abracon"
+		(property "Manufacturer" "Microchip Technology"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6041,7 +6041,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part Number" "ASDMB-64.000MHZ-XY"
+		(property "Manufacturer Part Number" "DSC1001DI2-064.0000"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6052,7 +6052,7 @@
 				)
 			)
 		)
-		(property "Distributor" "Mouser (RFQ only)"
+		(property "Distributor" "DigiKey"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6063,7 +6063,7 @@
 				)
 			)
 		)
-		(property "Distributor Link" "https://www.mouser.com/c/?q=ASDMB-64.000MHZ-XY"
+		(property "Distributor Link" "https://www.digikey.com/en/products/detail/microchip-technology/DSC1001DI2-064-0000/22466064"
 			(at 59.69 69.85 0)
 			(hide yes)
 			(show_name no)

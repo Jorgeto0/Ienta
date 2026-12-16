@@ -81,7 +81,7 @@ C8,C33,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402
 C12,C34,03_adc_and_sample_clock,10n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB103
 C9,C35,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
 R1,R21,03_adc_and_sample_clock,4k99,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-074K99L
-X1,X2,03_adc_and_sample_clock,ASDMB-64.000MHZ-XY,Oscillator:Oscillator_SMD_Abracon_ASDMB-4Pin_2.5x2.0mm,Abracon,ASDMB-64.000MHZ-XY
+X1,X2,03_adc_and_sample_clock,DSC1001DI2-064.0000,RevA:DSC1001D_2520,Microchip Technology,DSC1001DI2-064.0000
 C10,C36,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
 C11,C37,03_adc_and_sample_clock,100n,Capacitor_SMD:C_0402_1005Metric,YAGEO,CC0402KRX7R7BB104
 U1,U7,03_adc_and_sample_clock,ADS4122IRGZR_CMOS,Texas_Instruments:ADS4122_RGZ0048D,Texas Instruments,ADS4122IRGZR
@@ -129,12 +129,14 @@ R17,R37,05_mcu_and_communications,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC040
 R18,R38,05_mcu_and_communications,10k,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0710KL
 SW1,SW1,05_mcu_and_communications,SW_RESET,Button_Switch_SMD:SW_SPST_B3U-1000P,Omron,B3U-1000P
 SW2,SW2,05_mcu_and_communications,SW_BOOT,Button_Switch_SMD:SW_SPST_B3U-1000P,Omron,B3U-1000P
-U3,U9,05_mcu_and_communications,ESP32-S3-WROOM-1-N8R8,RF_Module:ESP32-S3-WROOM-1,Espressif Systems,ESP32-S3-WROOM-1-N8R8
-R24,R39,05_mcu_and_communications,15k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0715KL
-R23,R40,05_mcu_and_communications,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0710KL
+U3,U9,05_mcu_and_communications,ESP32-S3-WROOM-1-N8R8,RevA:ESP32-S3-WROOM-1_RevA,Espressif Systems,ESP32-S3-WROOM-1-N8R8
+R24,R39,05_mcu_and_communications,10k,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0710KL
+R23,R40,05_mcu_and_communications,26k7,Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0726K7L
 R21,R41,05_mcu_and_communications,5.1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-075K1L
 J3,J6,05_mcu_and_communications,UART_3V3,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S
 R22,R42,05_mcu_and_communications,5.1k,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-075K1L
 R19,R43,05_mcu_and_communications,22,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0722RL
-J2,J7,05_mcu_and_communications,USB-C USB2.0,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT,USB4105-GF-A-120
+J2,J7,05_mcu_and_communications,USB-C USB2.0,RevA:USB_C_Receptacle_GCT_USB4105_RevA,GCT,USB4105-GF-A-120
 R20,R44,05_mcu_and_communications,22,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0722RL
+,U10,05_mcu_and_communications,TLV3012B,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TLV3012BIDBVR
+,C60,05_mcu_and_communications,100n,Capacitor_SMD:C_0603_1608Metric,YAGEO,CC0603KRX7R9BB104

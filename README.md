@@ -2,7 +2,7 @@
 
 **Can a voltage measurement at one outlet distinguish an electrical arcing signature from ordinary appliance switching elsewhere on the same wiring?**
 
-Ienta investigates this question by pairing short, high-bandwidth waveform clips with a slower reference channel. Rev A is a low-voltage research platform in schematic design. The repository contains FPGA logic, simulation tests, circuit models and the KiCad design. Detection accuracy and physical performance have yet to be measured.
+Ienta investigates this question by pairing short, high-bandwidth waveform clips with a slower reference channel. Rev A is a low-voltage research platform at the PCB placement stage. The repository contains FPGA logic, simulation tests, circuit models and the KiCad design. Detection accuracy and physical performance have yet to be measured.
 
 [Electrical review](docs/electrical-review.md) · [FPGA source](fpga/ienta_capture/rtl) · [KiCad project](hardware/ienta_rev_a/ienta_rev_a.kicad_pro) · [Verification plan](docs/verification.md)
 
@@ -36,6 +36,12 @@ Each FPGA bank stores 16,384 words, equivalent to **256 µs at 64 MS/s**. A seco
 
 At 64 MS/s, a 39 MHz tone aliases onto 25 MHz. The ideal filter gives about 23 dB of separation between those inputs. The next experiment is a controlled sweep across the Nyquist boundary to quantify the actual rejection and determine a usable passband. [Model and assumptions](docs/verification/005-analog-front-end/README.md)
 
+## First PCB placement
+
+[![Unrouted four-layer board with analog, capture, power and communications sections](docs/figures/placement.svg)](docs/placement.md)
+
+The [KiCad board](hardware/ienta_rev_a/ienta_rev_a.kicad_pcb) holds 134 components and seven test pads. [Placement notes](docs/placement.md) document the proposed stack, antenna clearance and assembly constraints. Routing and bench validation are pending.
+
 ## Circuit design
 
 [![Rev A analog front end with both signal paths](docs/figures/02.svg)](docs/figures/02.svg)
@@ -50,7 +56,7 @@ Open a drawing to inspect component values and signal names.
 | [04 · FPGA capture](docs/figures/04.svg) | [Board wrapper](fpga/ienta_capture/rtl/ienta_board.v) |
 | [05 · MCU and communications](docs/figures/05.svg) | [SPI protocol and integration test](docs/interfaces/fpga-mcu-spi.md) |
 
-**Bench use only.** The board shares ground across its inputs, programmer and USB. Use isolated low-voltage synthetic signals. Never connect Rev A to mains. PCB layout, hardware validation and safety assessment are outstanding.
+**Bench use only.** The board shares ground across its inputs, programmer and USB. Use isolated low-voltage synthetic signals. Never connect Rev A to mains. PCB routing, hardware validation and safety assessment are outstanding.
 
 ## Reproduce the checks
 

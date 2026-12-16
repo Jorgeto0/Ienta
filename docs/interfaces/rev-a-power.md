@@ -48,7 +48,7 @@ Keep each VIN bypass loop and SW copper compact. Sense the output on the capacit
 
 1. Bring up +1V2 first. Use its power-good signal to enable +1V8 and +3V3. Both I/O supplies may start together. Check ramp limits against the [T13 data sheet, pages 38 and 53](https://www.efinixinc.com/docs/trion13-ds-v3.9.pdf#page=38).
 2. U3 (TPS3808G12) monitors +1V2 and receives U1 PG on MR. Its 130 pF timing capacitor gives a nominal 1.25 ms delay before R6 raises io_en. U5 (TPS3808G33) monitors +3V3 and receives both I/O PG outputs on MR. CT is deliberately open for a nominal 20 ms delay. See the [TI supervisor data sheet, timing and delay selection](https://www.ti.com/lit/ds/symlink/tps3808.pdf). R5 and R9 pull up the open-drain status lines. Check startup, fast cycling and brownout with an oscilloscope. PG is a threshold signal with hysteresis and latency.
-3. U5 holds fpga_creset_n low during startup. R29 pulls up to +3V3 and J5 pin 7 retains programming access. For active SPI boot verify at least 320 ns low after supply stabilization. Check boot mode and configuration source separately. No flash was added. Check J5 programmer compatibility with a shared open-drain reset before use.
+3. U5 holds fpga_creset_n low during startup. R29 pulls up to +3V3 and J5 pin 7 retains programming access. For active SPI boot verify at least 320 ns low after supply stabilization. Check boot mode and configuration source separately. U8 contains SPI flash inside the Q100F3 package. Verify cold boot with J5 disconnected. Check J5 programmer compatibility with a shared open-drain reset before use.
 4. Keep capture reset separate. R24 holds U8 pin 48 low until U9 GPIO4 releases it following the [SPI startup sequence](fpga-mcu-spi.md).
 
 ## Before PCB release

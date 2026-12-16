@@ -5,6 +5,8 @@
 	(uuid "88af95c7-6172-4b6e-881e-be7e8766ee72")
 	(paper "A4")
 	(lib_symbols
+		(symbol "RevA:TLV3012B" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "U" (at 0 13 0)  (effects (font (size 1.27 1.27))))(property "Value" "TLV3012B" (at 0 10 0)  (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv3012b.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))(property "Description" "Fail-safe comparator, push-pull output and 1.242 V reference" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))(symbol "TLV3012B_1_1" (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))(pin output line (at -10.16 0 0) (length 2.54) (name "OUT" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin power_in line (at 0 -10.16 90) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin input line (at 10.16 2.54 180) (length 2.54) (name "+" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin input line (at 10.16 -2.54 180) (length 2.54) (name "-" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin output line (at 5.08 -10.16 90) (length 2.54) (name "REF" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_in line (at 0 10.16 270) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))))
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
@@ -3111,7 +3113,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 58.42) (xy 171.45 58.42)
+			(xy 208.28 58.42) (xy 208.28 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3141,7 +3143,7 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 58.42) (xy 184.15 58.42)
+			(xy 217.17 58.42) (xy 208.28 58.42)
 		)
 		(stroke
 			(width 0)
@@ -3550,7 +3552,7 @@
 		(uuid "bee935f5-7c4c-4d7b-a313-c8b5c72479ed")
 	)
 	(label "usb_vbus_sense"
-		(at 210.82 58.42 180)
+		(at 172.72 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4133,7 +4135,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 180.34 58.42 270)
+		(at 208.28 66.04 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4143,7 +4145,7 @@
 		(dnp no)
 		(uuid "3860b741-e568-4528-bc60-848a3dacfac5")
 		(property "Reference" "R39"
-			(at 180.34 52.705 90)
+			(at 213.36 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4152,8 +4154,8 @@
 				)
 			)
 		)
-		(property "Value" "15k"
-			(at 180.34 55.245 90)
+		(property "Value" "10k"
+			(at 213.36 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4163,7 +4165,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 180.34 57.785 90)
+			(at 208.28000 65.40500 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4173,8 +4175,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 180.34 58.42 0)
+		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l"
+			(at 208.28000 66.04000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4185,7 +4187,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 180.34 58.42 0)
+			(at 208.28000 66.04000 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4195,7 +4197,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 180.34 58.42 0)
+			(at 208.28000 66.04000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4205,8 +4207,8 @@
 				)
 			)
 		)
-		(property "Manufacturer Part Number" "RC0603FR-0715KL"
-			(at 180.34 58.42 0)
+		(property "Manufacturer Part Number" "RT0603BRD0710KL"
+			(at 208.28000 66.04000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4217,7 +4219,7 @@
 			)
 		)
 		(property "Distributor" "DigiKey"
-			(at 180.34 58.42 0)
+			(at 208.28000 66.04000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4227,8 +4229,8 @@
 				)
 			)
 		)
-		(property "Distributor Link" "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0715KL/726953"
-			(at 180.34 58.42 0)
+		(property "Distributor Link" "https://www.digikey.com/en/products/detail/yageo/RT0603BRD0710KL/1072198"
+			(at 208.28000 66.04000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4285,7 +4287,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+		(property "Footprint" "RevA:USB_C_Receptacle_GCT_USB4105_RevA"
 			(at 251.46 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5152,7 +5154,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1"
+		(property "Footprint" "RevA:ESP32-S3-WROOM-1_RevA"
 			(at 120.65 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5634,7 +5636,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "26k7"
 			(at 220.98 55.245 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5655,7 +5657,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l"
 			(at 220.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5687,7 +5689,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part Number" "RC0603FR-0710KL"
+		(property "Manufacturer Part Number" "RT0603BRD0726K7L"
 			(at 220.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5709,7 +5711,7 @@
 				)
 			)
 		)
-		(property "Distributor Link" "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710KL/729827"
+		(property "Distributor Link" "https://www.digikey.com/en/products/detail/yageo/RT0603BRD0726K7L/1072402"
 			(at 220.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5737,7 +5739,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 171.45 58.42 0)
+		(at 208.28000 71.12000 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5747,7 +5749,7 @@
 		(dnp no)
 		(uuid "9dcde33a-c294-4002-8c46-056ec75df708")
 		(property "Reference" "#PWR042"
-			(at 171.45 60.42 0)
+			(at 208.28000 73.12000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5758,7 +5760,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 171.45 62.96 0)
+			(at 208.28000 75.66000 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5768,7 +5770,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 171.45 65.5 0)
+			(at 208.28000 78.20000 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5779,7 +5781,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 171.45 58.42 0)
+			(at 208.28000 71.12000 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5789,7 +5791,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 171.45 58.42 0)
+			(at 208.28000 71.12000 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6842,4 +6844,494 @@
 			)
 		)
 	)
+
+	(symbol
+		(lib_id "RevA:TLV3012B")
+		(at 185.42 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d03ebec4-6aa7-4e74-991c-be9029deb16c")
+		(property "Reference" "U10"
+			(at 196.85 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLV3012B"
+			(at 196.85 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 185.42000 60.32500 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv3012b.pdf"
+			(at 185.42000 60.96000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fail-safe comparator, push-pull output and 1.242 V reference"
+			(at 185.42000 60.96000 0)
+			(hide yes) (show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 185.42000 60.96000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "TLV3012BIDBVR"
+			(at 185.42000 60.96000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Distributor" "DigiKey"
+			(at 185.42000 60.96000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Distributor Link" "https://www.digikey.com/en/products/detail/texas-instruments/TLV3012BIDBVR/19236305"
+			(at 185.42000 60.96000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1" (uuid "b8a7a21d-244e-4eae-a164-8385ab4b85a2"))
+		(pin "2" (uuid "b04e7a24-0574-46b6-b14e-60ee9b58aa7f"))
+		(pin "3" (uuid "8cafc1ce-735d-4c63-8715-39f917f12acb"))
+		(pin "4" (uuid "775037af-db1d-49ef-a327-fc8bb8f35bf6"))
+		(pin "5" (uuid "b99c2bf3-d1c6-4e08-8a49-cdc175ce5fd0"))
+		(pin "6" (uuid "f5e639c5-1246-42d5-973b-43d1277346e7"))
+		(instances
+			(project "ienta_rev_a"
+				(path "/b7b77584-310e-42dd-85e1-028e0edc5994/8eb0ad35-b97d-4ef3-a95c-731c098b7a8f"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 160.02000 48.26000 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0475cc29-23f0-4c95-9031-f42a8f3753c0")
+		(property "Reference" "C60"
+			(at 163.83000 46.98990 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 163.83000 49.52990 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 160.98520 52.07000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part Number" "CC0603KRX7R9BB104"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Distributor" "DigiKey"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Distributor Link" "https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R9BB104/2103082"
+			(at 160.02000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "17d3c1fa-4122-4769-a8a4-088804c9ae88")
+		)
+		(pin "1"
+			(uuid "c02014b5-33a1-49db-8575-3096f82cd412")
+		)
+		(instances
+			(project "ienta_rev_a"
+				(path "/b7b77584-310e-42dd-85e1-028e0edc5994/8eb0ad35-b97d-4ef3-a95c-731c098b7a8f"
+					(reference "C60")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 185.42000 44.45000 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "22103470-2665-486a-a545-a9f56d7225a7")
+		(property "Reference" "#PWR0901"
+			(at 185.42000 48.26000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 185.42000 39.37000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42000 44.45000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42000 44.45000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 185.42000 44.45000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bcd10f36-0e21-4fe5-9e8a-be83b76e518e")
+		)
+		(instances
+			(project "ienta_rev_a"
+				(path "/b7b77584-310e-42dd-85e1-028e0edc5994/8eb0ad35-b97d-4ef3-a95c-731c098b7a8f"
+					(reference "#PWR0901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42000 73.66000 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "43e01af5-2100-4d47-8e18-6a92a922d8ee")
+		(property "Reference" "#PWR0902"
+			(at 185.42000 75.66000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42000 78.20000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42000 80.74000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42000 73.66000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 185.42000 73.66000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b0a21293-03f1-441e-8afb-19fd15c23b0f")
+		)
+		(instances
+			(project "ienta_rev_a"
+				(path "/b7b77584-310e-42dd-85e1-028e0edc5994/8eb0ad35-b97d-4ef3-a95c-731c098b7a8f"
+					(reference "#PWR0902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02000 52.07000 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1c7c63f9-f24d-4510-a053-d95ee1a95a32")
+		(property "Reference" "#PWR0903"
+			(at 160.02000 54.07000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02000 56.61000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02000 59.15000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02000 52.07000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02000 52.07000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8eca897e-9be6-498d-9bcc-1b8b883a7ab7")
+		)
+		(instances
+			(project "ienta_rev_a"
+				(path "/b7b77584-310e-42dd-85e1-028e0edc5994/8eb0ad35-b97d-4ef3-a95c-731c098b7a8f"
+					(reference "#PWR0903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 208.28 58.42) (xy 195.58 58.42)) (stroke (width 0) (type default)) (uuid "7880d547-4958-4c4f-95bc-2f675a2959b4"))
+	(wire (pts (xy 208.28 69.85) (xy 208.28 71.12)) (stroke (width 0) (type default)) (uuid "0d580dde-6bc0-4a56-bd1b-de2ae92db933"))
+	(wire (pts (xy 195.58 63.5) (xy 199.39 63.5)) (stroke (width 0) (type default)) (uuid "4e325b08-ccc5-4b53-ae9d-07713de1edcb"))
+	(wire (pts (xy 199.39 63.5) (xy 199.39 71.12)) (stroke (width 0) (type default)) (uuid "fd07e6b8-6e3d-4063-81fd-db596e114ff0"))
+	(wire (pts (xy 199.39 71.12) (xy 190.5 71.12)) (stroke (width 0) (type default)) (uuid "2649abf7-0ee0-43e4-833b-bd6ef1cb2bfc"))
+	(wire (pts (xy 185.42 71.12) (xy 185.42 73.66)) (stroke (width 0) (type default)) (uuid "67e7a141-28a9-4f4f-8ba5-dba74518ff24"))
+	(wire (pts (xy 185.42 50.8) (xy 185.42 44.45)) (stroke (width 0) (type default)) (uuid "bcf4b24a-200e-4bb0-ade5-2fcd953550b8"))
+	(wire (pts (xy 160.02 44.45) (xy 185.42 44.45)) (stroke (width 0) (type default)) (uuid "76535d69-e831-4c87-b61d-fce4c3c7015b"))
+	(wire (pts (xy 175.26 60.96) (xy 172.72 60.96)) (stroke (width 0) (type default)) (uuid "347bf919-2f90-4567-8949-b315ac8bb331"))
+	(label "vbus_div" (at 208.28 58.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7fc310fc-9a26-497a-bee5-31cee250c1fb"))
+	(label "vbus_ref" (at 199.39 71.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2d4a8768-fbe8-44b3-98ad-e7d9b380ac3b"))
+	(junction (at 208.28 58.42) (diameter 0) (color 0 0 0 0) (uuid "b000b5f5-6b0a-4345-b79b-ef00860e7c11"))
+	(junction (at 185.42 44.45) (diameter 0) (color 0 0 0 0) (uuid "37df1d04-5b79-4838-9ea1-36bc6d8235ab"))
 )
